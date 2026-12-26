@@ -1,0 +1,336 @@
+@media (min-width: 901px) {
+  .shell.folded {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .folded .rail {
+    display: none;
+  }
+}
+@media (min-width: 1500px) {
+  .page {
+    padding-top: 38px;
+  }
+  .shell {
+    grid-template-columns: 248px minmax(0, 1fr);
+  }
+  .rail {
+    padding-inline: 16px;
+  }
+  .study-block {
+    padding: 22px 24px;
+  }
+}
+@media (max-width: 1170px) {
+  .shell {
+    grid-template-columns: 209px minmax(0, 1fr);
+  }
+  .quickfind {
+    gap: 5px;
+    font-size: 12px;
+  }
+  .quickfind kbd {
+    padding: 0 3px;
+  }
+  .rail {
+    padding-inline: 10px;
+  }
+  .page {
+    padding-inline: 25px;
+  }
+  .overview {
+    grid-template-columns: minmax(0, 1.7fr) minmax(254px, 1fr);
+    gap: 22px;
+  }
+  .resume,
+  .study-block {
+    padding: 17px 18px;
+  }
+  .study-art {
+    width: 71px;
+  }
+}
+@media (max-width: 990px) {
+  .change-grid,
+  .lesson-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .file-list {
+    position: static;
+    max-height: 210px;
+  }
+  .page-title h1 {
+    font-size: 25px;
+  }
+  .branch {
+    max-width: 160px;
+  }
+  .overview {
+    gap: 20px;
+  }
+  .namegroup {
+    gap: 9px;
+  }
+}
+@media (max-width: 900px) {
+  .mobile {
+    display: inline-flex;
+  }
+  .desktop {
+    display: none;
+  }
+  .shell {
+    display: block;
+  }
+  .rail {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 250px;
+    z-index: 10;
+    padding-inline: 14px;
+    visibility: hidden;
+    transform: translateX(-100%);
+    transition:
+      transform 0.17s,
+      visibility 0.17s;
+  }
+  .drawer-open .rail {
+    transform: translateX(0);
+    visibility: visible;
+    box-shadow: 4px 0 40px #18213c1a;
+  }
+  .brand .mobile {
+    margin-left: auto;
+  }
+  .shade {
+    position: fixed;
+    inset: 0;
+    z-index: 9;
+    background: #10182947;
+  }
+  .stage {
+    height: 100%;
+  }
+  .topbar {
+    padding: 0 18px;
+  }
+  .note-detail > .mobile {
+    display: none;
+  }
+}
+@media (max-width: 740px) {
+  .page {
+    padding: 24px 20px 50px;
+  }
+  .topbar {
+    height: 48px;
+    padding: 0 13px;
+    gap: 6px;
+  }
+  .overview {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 25px;
+  }
+  .overview .column {
+    display: contents;
+  }
+  .maincol section:first-child {
+    order: 0;
+  }
+  .sidecol section:first-child {
+    order: 1;
+  }
+  .maincol section:nth-child(2) {
+    order: 2;
+  }
+  .sidecol section:nth-child(2) {
+    order: 3;
+  }
+  .maincol section:nth-child(3) {
+    order: 4;
+  }
+  .repo-meta {
+    order: 5;
+  }
+  .study-top {
+    min-height: 0;
+    padding-right: 65px;
+  }
+  .study-block p {
+    margin-top: 14px;
+  }
+  .study-art {
+    right: -5px;
+    top: -16px;
+  }
+  .study-block h2 {
+    margin-top: 4px;
+  }
+  .study-link {
+    margin-top: 10px;
+  }
+  .notebook {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .notebook:not(.reading) .note-detail,
+  .notebook.reading .note-list {
+    display: none;
+  }
+  .note-detail > .mobile {
+    display: inline-flex;
+    margin-bottom: 12px;
+  }
+  .note-list {
+    border: none;
+    padding: 0;
+  }
+  .setting-row {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .page-title {
+    gap: 12px;
+    margin-bottom: 17px;
+  }
+  .page-title .button {
+    height: 33px;
+    padding-inline: 10px;
+    font-size: 12.5px;
+  }
+  .tabs {
+    gap: 20px;
+    margin-bottom: 21px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+  }
+  .tabs > button {
+    flex: none;
+  }
+  .review-row {
+    gap: 10px;
+    position: relative;
+  }
+  .review-row > svg {
+    display: none;
+  }
+  .review-due {
+    position: absolute;
+    bottom: 22px;
+    right: 0;
+  }
+  .review-main .muted {
+    padding-right: 96px;
+    flex-wrap: wrap;
+  }
+  .note-detail .actions {
+    gap: 5px;
+  }
+}
+@media (max-width: 500px) {
+  .page {
+    padding: 21px 16px 40px;
+  }
+  .page-title .namegroup {
+    width: 100%;
+  }
+  .namegroup h1 {
+    max-width: 100%;
+  }
+  .actions {
+    gap: 8px;
+  }
+  .page-title {
+    align-items: flex-start;
+  }
+  .page-title h1 {
+    font-size: 23px;
+  }
+  .model {
+    font-size: 11px;
+    padding: 3px;
+    gap: 5px;
+  }
+  .topbar .crumblast {
+    max-width: 112px;
+  }
+  .topbar .tools {
+    gap: 1px;
+  }
+  .topbar .divider {
+    margin: 0 4px;
+  }
+  .topbar .tools .iconbutton {
+    width: 27px;
+  }
+  .tabs {
+    gap: 18px;
+  }
+  .tabs > button {
+    font-size: 13px;
+  }
+  .resume h2 {
+    font-size: 17px;
+  }
+  .resume,
+  .study-block {
+    padding: 15px;
+  }
+  .diff {
+    font-size: 11.5px;
+  }
+  .diffrow i {
+    min-width: 25px;
+  }
+  .diffrow i + i {
+    min-width: 22px;
+    margin-right: 5px;
+  }
+  .commits .mono {
+    display: none;
+  }
+  .commits time {
+    margin-left: auto;
+  }
+  .form-body {
+    padding: 16px;
+    gap: 13px;
+  }
+  .dialog-head,
+  .dialog-actions {
+    padding: 13px 16px;
+  }
+  .dialog-actions kbd {
+    display: none;
+  }
+  .form-body .note-editor {
+    min-height: 140px;
+  }
+  .twofields,
+  .keygrid {
+    grid-template-columns: 1fr;
+  }
+  .segmented button {
+    font-size: 11.5px;
+    padding-inline: 9px;
+  }
+  .review-due {
+    font-size: 11px;
+  }
+  .settings .row.between {
+    flex-wrap: wrap;
+  }
+  .price-grid div {
+    padding: 11px;
+  }
+  .toolbar .ref-select {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

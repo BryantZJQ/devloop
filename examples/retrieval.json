@@ -1,0 +1,238 @@
+{
+  "notes": [
+    [
+      "cache",
+      "写入后删除旧缓存",
+      "缓存 Redis 一致性",
+      "Cache Aside 先写数据库，成功后再使缓存失效。需要额外处理删除失败和并发读写。"
+    ],
+    [
+      "dictionary",
+      "字典移除不存在的键",
+      "Python dict",
+      "调用 prices.pop(product_id, None) 可以避免 KeyError。"
+    ],
+    [
+      "zset",
+      "排行榜分数如何排序",
+      "Redis 排行榜",
+      "sorted set 支持按分数倒序读取成员。"
+    ],
+    [
+      "pytest",
+      "在 CI 导出测试报告",
+      "Pytest 测试",
+      "使用 pytest --junitxml=report.xml。JUnit XML 包含失败用例和耗时。"
+    ],
+    [
+      "git",
+      "Git 只看暂存区域",
+      "Git 版本控制",
+      "git diff --cached 比较索引和当前提交。"
+    ],
+    [
+      "stale",
+      "上次进度是否过期",
+      "Git 工作区 进度",
+      "比较分支、HEAD、文件状态和已跟踪差异，拒绝把过期记录当作现状。"
+    ],
+    [
+      "dedup",
+      "重复提交与幂等",
+      "API 网络",
+      "同一个 Idempotency-Key 的相同请求只返回一次处理结果。"
+    ],
+    [
+      "validation",
+      "接口传参错误",
+      "HTTP 422 FastAPI",
+      "Pydantic 会检查字段类型和长度。"
+    ],
+    [
+      "sqlite",
+      "如何处理 SQLite 锁冲突",
+      "SQLite WAL",
+      "事务尽量缩短，不在写锁内调用外部服务。"
+    ],
+    [
+      "time",
+      "如何保存时区",
+      "UTC ISO8601",
+      "服务端写入带时区的时间戳，前端按用户时区显示。"
+    ],
+    [
+      "mcp",
+      "MCP 查询权限",
+      "MCP 项目隔离",
+      "只读客户端按项目 ID 查询，禁止返回通用笔记。"
+    ],
+    [
+      "react",
+      "React 路由切换时停止过期查询",
+      "React useEffect",
+      "在清理函数中调用 AbortController.abort()，防止迟到的响应覆盖结果。"
+    ],
+    [
+      "pdf",
+      "扫描版 PDF 怎么导入",
+      "图片 OCR",
+      "无文字层时截取相关页面，再用本地 OCR 识别，保存前人工复核。"
+    ],
+    [
+      "fsrs",
+      "间隔复习",
+      "学习 FSRS",
+      "评分后按记忆状态安排下一次复习时间，低评分会较早再见。"
+    ],
+    [
+      "fts",
+      "中文知识库的关键词检索",
+      "SQLite FTS5 BM25",
+      "中文切连续二字词片段。标题和标签权重高于正文。"
+    ],
+    [
+      "ai",
+      "模型引用核对",
+      "DeepSeek 引用",
+      "核实引用对应的文件路径，并查找补丁中的逐字原文。"
+    ],
+    [
+      "security",
+      "敏感行预览",
+      "隐私 密钥",
+      "发送前审查代码中的密码和第三方凭证。"
+    ],
+    ["httpcache","浏览器缓存与版本号","HTTP 缓存 ETag","比较 ETag，资源未变化时读取浏览器的缓存副本。"],
+    ["ttl","热点数据过期","Redis 缓存 TTL","让不同 key 的过期时间随机偏移，减少同时回源。"],
+    ["ci","测试覆盖率","Pytest CI","使用 pytest-cov 查看哪些行未测试，并导出 coverage.xml。"],
+    ["actor","MCP 配置","MCP TOML","选择解释器绝对路径，用 stdio 启动本地服务。"],
+    ["revert","Git 回退","Git 提交","用 revert 创建一次新提交，保留历史。"],
+    ["rate","模型限流","HTTP 429 DeepSeek","降低并发，延迟后再试。"],
+    [
+      "pricing",
+      "金额字段",
+      "货币 校验",
+      "商品价格用整数分保存，禁止负值。"
+    ]
+  ],
+  "queries": [
+    [
+      "更新价格后怎么处理缓存",
+      "cache"
+    ],
+    [
+      "cache aside",
+      "cache"
+    ],
+    [
+      "字典 pop 默认值",
+      "dictionary"
+    ],
+    [
+      "找不到 product_id 的 KeyError",
+      "dictionary"
+    ],
+    [
+      "Redis 排行榜",
+      "zset"
+    ],
+    [
+      "导出 JUnit XML",
+      "pytest"
+    ],
+    [
+      "pytest",
+      "pytest"
+    ],
+    [
+      "怎么看 git 暂存区 diff",
+      "git"
+    ],
+    [
+      "HEAD 变了，进度还能用吗",
+      "stale"
+    ],
+    [
+      "幂等请求",
+      "dedup"
+    ],
+    [
+      "idempotency_key",
+      "dedup"
+    ],
+    [
+      "FastAPI 的 422",
+      "validation"
+    ],
+    [
+      "SQLite 写锁",
+      "sqlite"
+    ],
+    [
+      "保存时区",
+      "time"
+    ],
+    [
+      "只读 MCP 可以访问哪些项目",
+      "mcp"
+    ],
+    [
+      "React 请求乱序如何阻止",
+      "react"
+    ],
+    [
+      "AbortController",
+      "react"
+    ],
+    [
+      "PDF 截图识别",
+      "pdf"
+    ],
+    [
+      "FSRS 复习",
+      "fsrs"
+    ],
+    [
+      "知识库中文分词",
+      "fts"
+    ],
+    [
+      "DeepSeek 依据原文",
+      "ai"
+    ],
+    [
+      "怎么避免泄露密钥",
+      "security"
+    ],
+    [
+      "金额保存",
+      "pricing"
+    ],
+    ["改完商品后为什么还拿到老价格","cache"],
+    ["刚按保存，回来怎么知道代码是不是旧的","stale"],
+    ["为什么我换页以后还是前一个页面返回的数据","react"],
+    ["怎么减少 Redis 同时回源","ttl"],
+    ["浏览器缓存 ETag","httpcache"],
+    ["Git revert 保留历史","revert"],
+    ["CI 怎么导出 coverage.xml","ci"],
+    ["stdio 的 MCP 配置","actor"],
+    ["DeepSeek 返回 429","rate"],
+    ["如何导出测试报告而非覆盖率","pytest"],
+    ["怎么避免 HTTP 尝试两遍产生两份结果","dedup"],
+    ["项目 MCP 服务为什么必须限制读取范围","mcp"],
+    [
+      "百分百不匹配 xyz987abc",
+      null
+    ],
+    [
+      "Kafka 重平衡",
+      null
+    ],
+    [
+      "旋转木马",
+      null
+    ],
+    ["依赖图拓扑排序",null],
+    ["如何使用 Kubernetes 版本回滚",null]
+  ]
+}

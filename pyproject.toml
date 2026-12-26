@@ -1,0 +1,41 @@
+[project]
+name = "devloop-workspace"
+version = "0.1.0"
+description = "A local Git workspace that turns changes into evidence-backed learning."
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "fastapi>=0.115,<0.130",
+  "uvicorn>=0.34,<1",
+  "httpx>=0.28,<1",
+  "mcp>=1.21,<2",
+  "pydantic>=2.11,<3",
+  "fsrs>=6.1,<7",
+  "pypdf>=6,<8",
+  "pillow>=11.3,<14",
+  "rapidocr-onnxruntime>=1.4.4,<2",
+  "defusedxml>=0.7.1,<1",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8,<10",
+  "pytest-asyncio>=1,<2",
+  "ruff>=0.12,<1"
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[[tool.uv.index]]
+url = "https://pypi.org/simple"
+default = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"]
